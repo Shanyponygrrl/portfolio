@@ -29,8 +29,9 @@
   --bg:        #FFF6F1;
   --bg-alt:    #FFF0F3;
   --ink:       #2C2424;
-  --coral:     #E03234;
+  --coral:     #C72B2D;
   --pink:      #FFB6C2;
+  --pink-text: #C2366A;
   --body-text: #5C4F4F;
   --mint:      #A8E6CF;
   --white:     #FFFFFF;
@@ -47,6 +48,28 @@
    RESET & BASE
    ===================================================== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  right: 20px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  z-index: 2000;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
 
 body {
   font-family: var(--font-body);
@@ -205,7 +228,7 @@ nav {
 
 .hero-studio {
   font-size: 1.35rem;
-  color: var(--pink);
+  color: var(--pink-text);
   font-weight: 600;
   margin-bottom: 24px;
   letter-spacing: 0.04em;
@@ -1131,6 +1154,7 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
 .form-textarea:focus {
   outline: none;
   border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(199,43,45,0.25);
 }
 
 .form-submit {
@@ -1457,6 +1481,8 @@ footer a:hover { color: var(--pink); }
 </head>
 <body>
 
+<a class="skip-link" href="#home">דלג לתוכן הראשי</a>
+
 <!-- NAV -->
 <nav>
   <div class="nav-logo">שני לוי <span class="spin-star">✦</span> פוני</div>
@@ -1472,7 +1498,7 @@ footer a:hover { color: var(--pink); }
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="home">
+<section class="hero" id="home" tabindex="-1">
   <div class="hero-image">
     <img src="images/hero.jpg" alt="שני לוי">
   </div>
@@ -1986,9 +2012,12 @@ footer a:hover { color: var(--pink); }
 <!-- ACCESSIBILITY STATEMENT -->
 <section class="accessibility-statement" id="accessibility">
   <h2>הצהרת נגישות</h2>
-  <p>אתר זה שואף לעמוד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ומבוסס על קווים מנחים לנגישות תוכן באינטרנט (WCAG) ברמה AA, בהתאם לתקן הישראלי ת"י 5568.</p>
-  <p>באתר הוטמע סרגל נגישות (האייקון בפינה השמאלית התחתונה) המאפשר הגדלת טקסט, הגברת ניגודיות, הדגשת קישורים וביטול אנימציות.</p>
-  <p>אם נתקלתם בבעיית נגישות באתר, נשמח לדעת ולתקן - ניתן לפנות אלינו במייל <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a>.</p>
+  <p>אתר זה שואף לעמוד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ומבוסס על קווים מנחים לנגישות תוכן באינטרנט (WCAG) 2.0 ברמה AA, בהתאם לתקן הישראלי ת"י 5568.</p>
+  <p>באתר הוטמע סרגל נגישות (האייקון בפינה השמאלית התחתונה) המאפשר הגדלת טקסט, הגברת ניגודיות, הדגשת קישורים וביטול אנימציות. בנוסף, האתר כולל קישור דילוג לתוכן הראשי עבור משתמשי מקלדת וקוראי מסך, וכל התמונות באתר מתויגות בטקסט חלופי.</p>
+  <p><strong>תוכן מולטימדיה:</strong> חלק מהפודקאסטים והסרטונים המוטמעים באתר עדיין אינם כוללים כתוביות או תמליל מלא. אנו פועלים בהדרגה להנגשת התוכן הקיים ולהוספת כתוביות לתכנים חדשים.</p>
+  <p><strong>רכזת נגישות:</strong> שני לוי - <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a> | 050-666-6507</p>
+  <p>אם נתקלתם בבעיית נגישות באתר, נשמח לדעת ולתקן. אם הפנייה אלינו לא נענתה או לא נפתרה לשביעות רצונכם, ניתן לפנות לנציבות שוויון זכויות לאנשים עם מוגבלות במשרד המשפטים: טלפון <a href="tel:*6763">*6763</a> (מחו"ל: 972-8-6831675), דוא"ל <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, או דרך <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">טופס פנייה מקוון</a>.</p>
+  <p style="font-size:0.85rem; color:var(--body-text);">הצהרה זו עודכנה לאחרונה בתאריך 29.12.2026.</p>
 </section>
 
 <!-- FOOTER -->

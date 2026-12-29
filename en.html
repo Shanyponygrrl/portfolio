@@ -29,8 +29,9 @@
   --bg:        #FFF6F1;
   --bg-alt:    #FFF0F3;
   --ink:       #2C2424;
-  --coral:     #E03234;
+  --coral:     #C72B2D;
   --pink:      #FFB6C2;
+  --pink-text: #C2366A;
   --body-text: #5C4F4F;
   --mint:      #A8E6CF;
   --white:     #FFFFFF;
@@ -44,6 +45,28 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  z-index: 2000;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
 
 body {
   font-family: var(--font-body);
@@ -209,7 +232,7 @@ nav {
 
 .hero-studio {
   font-size: 1.35rem;
-  color: var(--pink);
+  color: var(--pink-text);
   font-weight: 600;
   margin-bottom: 24px;
   letter-spacing: 0.04em;
@@ -1133,6 +1156,7 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
 .form-textarea:focus {
   outline: none;
   border-color: var(--coral);
+  box-shadow: 0 0 0 3px rgba(199,43,45,0.25);
 }
 
 .form-submit {
@@ -1412,6 +1436,8 @@ footer a:hover { color: var(--pink); }
 </head>
 <body>
 
+<a class="skip-link" href="#home">Skip to main content</a>
+
 <!-- NAV -->
 <nav>
   <div class="nav-logo">Shany Levy <span class="spin-star">✦</span> Pony</div>
@@ -1429,7 +1455,7 @@ footer a:hover { color: var(--pink); }
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="home">
+<section class="hero" id="home" tabindex="-1">
   <div class="hero-content">
     <div class="hero-tag">Pony Studio ✦ Content &amp; Marketing</div>
     <h1>Shany <span>Levy</span></h1>
@@ -1938,8 +1964,11 @@ footer a:hover { color: var(--pink); }
 <section class="accessibility-statement" id="accessibility">
   <h2>Accessibility Statement</h2>
   <p>This site strives to comply with the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, and is built according to the Web Content Accessibility Guidelines (WCAG) 2.0, Level AA, in line with Israeli Standard 5568.</p>
-  <p>An accessibility toolbar (the icon at the bottom-left corner) lets you increase text size, enable high contrast, underline links, and disable animations.</p>
-  <p>If you encounter an accessibility issue on this site, please let us know at <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a>.</p>
+  <p>An accessibility toolbar (the icon at the bottom-left corner) lets you increase text size, enable high contrast, underline links, and disable animations. The site also includes a skip-to-content link for keyboard and screen-reader users, and all images are tagged with descriptive alt text.</p>
+  <p><strong>Multimedia content:</strong> some embedded podcasts and videos on this site do not yet include captions or a full transcript. We are working to progressively make existing content accessible and to caption new content going forward.</p>
+  <p><strong>Accessibility coordinator:</strong> Shany Levy - <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a> | +972-50-666-6507</p>
+  <p>If you encounter an accessibility issue on this site, please let us know. If your request was not answered or not resolved to your satisfaction, you may contact the Israeli Commission for Equal Rights of Persons with Disabilities (Ministry of Justice): phone <a href="tel:*6763">*6763</a> (from abroad: 972-8-6831675), email <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, or via their <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">online complaint form</a>.</p>
+  <p style="font-size:0.85rem; color:var(--body-text);">This statement was last updated on December 29, 2026.</p>
 </section>
 
 <!-- FOOTER -->
