@@ -1250,7 +1250,9 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
   position: fixed;
   bottom: 86px;
   left: 24px;
-  width: 260px;
+  width: 310px;
+  max-height: 78vh;
+  overflow-y: auto;
   background: var(--white);
   border: var(--border);
   border-radius: var(--radius-card);
@@ -1267,38 +1269,51 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
   font-family: var(--font-head);
   font-size: 1.05rem;
   color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.a11y-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   margin-bottom: 10px;
 }
 
-.a11y-row span { font-size: 0.9rem; color: var(--ink); }
+.a11y-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--body-text);
+  margin: 14px 0 8px;
+}
 
-.a11y-btn {
+.a11y-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.a11y-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   background: var(--bg-alt);
   border: 2px solid var(--ink);
-  border-radius: 10px;
-  padding: 6px 12px;
-  font-size: 0.9rem;
+  border-radius: 12px;
+  padding: 10px 6px;
+  font-size: 0.72rem;
   font-weight: 600;
-  cursor: pointer;
   color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
   transition: background 0.15s;
 }
 
-.a11y-btn:hover { background: var(--pink); }
+.a11y-tile .a11y-icon { font-size: 1.25rem; }
 
-.a11y-btn.active { background: var(--coral); color: white; border-color: var(--coral); }
+.a11y-tile:hover { background: var(--pink); }
+
+.a11y-tile.active { background: var(--coral); color: white; border-color: var(--coral); }
 
 .a11y-reset {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 14px;
   background: var(--ink);
   color: white;
   border: none;
@@ -1318,6 +1333,83 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
   text-decoration: underline;
 }
 
+.a11y-heading-list {
+  position: fixed;
+  bottom: 86px;
+  left: 24px;
+  width: 310px;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  z-index: 1000;
+  display: none;
+  text-align: left;
+}
+
+.a11y-heading-list.open { display: block; }
+
+.a11y-heading-list h3 {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.a11y-heading-list ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a11y-heading-list button {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-alt);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.a11y-heading-list button:hover { background: var(--pink); }
+
+.a11y-guide-bar {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #ffe600;
+  box-shadow: 0 0 6px rgba(0,0,0,0.5);
+  z-index: 1500;
+  display: none;
+  pointer-events: none;
+}
+
+html.a11y-reading-guide .a11y-guide-bar { display: block; }
+
+.a11y-mask-top, .a11y-mask-bottom {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.78);
+  z-index: 1400;
+  display: none;
+  pointer-events: none;
+}
+
+.a11y-mask-top { top: 0; }
+.a11y-mask-bottom { bottom: 0; }
+
+html.a11y-reading-mask .a11y-mask-top,
+html.a11y-reading-mask .a11y-mask-bottom { display: block; }
+
 /* Accessibility modes applied to <html> */
 html.a11y-contrast, html.a11y-contrast body {
   background: #000 !important;
@@ -1334,6 +1426,32 @@ html.a11y-contrast a { color: #ffe600 !important; }
 html.a11y-underline a { text-decoration: underline !important; }
 
 html.a11y-big-text { font-size: 118%; }
+html.a11y-small-text { font-size: 88%; }
+
+html.a11y-letter-spacing * { letter-spacing: 0.06em !important; }
+
+html.a11y-line-height p,
+html.a11y-line-height li,
+html.a11y-line-height div { line-height: 1.9 !important; }
+
+html.a11y-readable-font, html.a11y-readable-font * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html.a11y-hide-images img { visibility: hidden !important; }
+
+html.a11y-invert { filter: invert(1) hue-rotate(180deg); }
+html.a11y-invert img, html.a11y-invert video { filter: invert(1) hue-rotate(180deg); }
+
+html.a11y-grayscale { filter: grayscale(1); }
+
+html.a11y-cursor-light, html.a11y-cursor-light * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path d="M3 2l18 8-7.5 2.5L11 20z" fill="white" stroke="black" stroke-width="1.5"/></svg>') 2 2, auto !important;
+}
+
+html.a11y-cursor-dark, html.a11y-cursor-dark * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path d="M3 2l18 8-7.5 2.5L11 20z" fill="black" stroke="white" stroke-width="1.5"/></svg>') 2 2, auto !important;
+}
 
 html.a11y-reduce-motion *,
 html.a11y-reduce-motion *::before,
@@ -1368,7 +1486,7 @@ html.a11y-reduce-motion *::after {
 
 @media (max-width: 720px) {
   .accessibility-statement { padding: 48px 24px; }
-  .a11y-panel { width: calc(100vw - 48px); left: 24px; }
+  .a11y-panel, .a11y-heading-list { width: calc(100vw - 48px); left: 24px; }
 }
 
 /* =====================================================
@@ -1964,7 +2082,7 @@ footer a:hover { color: var(--pink); }
 <section class="accessibility-statement" id="accessibility">
   <h2>Accessibility Statement</h2>
   <p>This site strives to comply with the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, and is built according to the Web Content Accessibility Guidelines (WCAG) 2.0, Level AA, in line with Israeli Standard 5568.</p>
-  <p>An accessibility toolbar (the icon at the bottom-left corner) lets you increase text size, enable high contrast, underline links, and disable animations. The site also includes a skip-to-content link for keyboard and screen-reader users, and all images are tagged with descriptive alt text.</p>
+  <p>An accessibility toolbar (the icon at the bottom-left corner) is built into this site, including: a reading guide and reading mask, hide images, stop animations, mute media, a page-structure/heading map, text-to-speech reading of the page content, a large cursor, high-contrast/inverted/grayscale color modes, link highlighting, text size increase/decrease, increased letter and line spacing, and a plain readable font. These tools were built independently for this site, with no dependency on a third-party service. The site also includes a skip-to-content link for keyboard and screen-reader users, visible keyboard focus indicators, and descriptive alt text on all images.</p>
   <p><strong>Multimedia content:</strong> some embedded podcasts and videos on this site do not yet include captions or a full transcript. We are working to progressively make existing content accessible and to caption new content going forward.</p>
   <p><strong>Accessibility coordinator:</strong> Shany Levy - <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a> | +972-50-666-6507</p>
   <p>If you encounter an accessibility issue on this site, please let us know. If your request was not answered or not resolved to your satisfaction, you may contact the Israeli Commission for Equal Rights of Persons with Disabilities (Ministry of Justice): phone <a href="tel:*6763">*6763</a> (from abroad: 972-8-6831675), email <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, or via their <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">online complaint form</a>.</p>
@@ -2054,65 +2172,134 @@ footer a:hover { color: var(--pink); }
 </button>
 
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility settings">
-  <h3>Accessibility</h3>
-  <div class="a11y-row">
-    <span>Text size</span>
-    <button class="a11y-btn" data-a11y="big-text">Increase</button>
+  <h3>Accessibility Tools</h3>
+
+  <div class="a11y-section-title">Navigation</div>
+  <div class="a11y-grid">
+    <button class="a11y-tile" data-a11y="reading-guide"><span class="a11y-icon">📏</span>Reading guide</button>
+    <button class="a11y-tile" data-a11y="reading-mask"><span class="a11y-icon">🔲</span>Reading mask</button>
+    <button class="a11y-tile" data-a11y="hide-images"><span class="a11y-icon">🖼️</span>Hide images</button>
+    <button class="a11y-tile" data-a11y="reduce-motion"><span class="a11y-icon">⏸️</span>Stop animations</button>
+    <button class="a11y-tile" data-a11y="mute-media"><span class="a11y-icon">🔇</span>Mute media</button>
+    <button class="a11y-tile" id="a11yHeadingNavBtn"><span class="a11y-icon">🗂️</span>Page structure</button>
+    <button class="a11y-tile" id="a11yTtsBtn"><span class="a11y-icon">🔈</span>Read page aloud</button>
+    <button class="a11y-tile" data-a11y="cursor-light"><span class="a11y-icon">⚪</span>Big light cursor</button>
+    <button class="a11y-tile" data-a11y="cursor-dark"><span class="a11y-icon">⚫</span>Big dark cursor</button>
   </div>
-  <div class="a11y-row">
-    <span>High contrast</span>
-    <button class="a11y-btn" data-a11y="contrast">Enable</button>
+
+  <div class="a11y-section-title">Colors</div>
+  <div class="a11y-grid">
+    <button class="a11y-tile" data-a11y="contrast"><span class="a11y-icon">◐</span>High contrast</button>
+    <button class="a11y-tile" data-a11y="invert"><span class="a11y-icon">🔄</span>Invert colors</button>
+    <button class="a11y-tile" data-a11y="grayscale"><span class="a11y-icon">⬛</span>Grayscale</button>
+    <button class="a11y-tile" data-a11y="underline"><span class="a11y-icon">🔗</span>Highlight links</button>
   </div>
-  <div class="a11y-row">
-    <span>Underline links</span>
-    <button class="a11y-btn" data-a11y="underline">Enable</button>
+
+  <div class="a11y-section-title">Text</div>
+  <div class="a11y-grid">
+    <button class="a11y-tile" data-a11y="big-text"><span class="a11y-icon">A+</span>Increase text</button>
+    <button class="a11y-tile" data-a11y="small-text"><span class="a11y-icon">A-</span>Decrease text</button>
+    <button class="a11y-tile" data-a11y="letter-spacing"><span class="a11y-icon">↔️</span>Letter spacing</button>
+    <button class="a11y-tile" data-a11y="line-height"><span class="a11y-icon">☰</span>Line height</button>
+    <button class="a11y-tile" data-a11y="readable-font"><span class="a11y-icon">🔤</span>Readable font</button>
   </div>
-  <div class="a11y-row">
-    <span>Disable animations</span>
-    <button class="a11y-btn" data-a11y="reduce-motion">Enable</button>
-  </div>
+
   <button class="a11y-reset" id="a11yReset">Reset settings</button>
   <a class="a11y-statement-link" href="#accessibility" id="a11yStatementLink">Accessibility Statement</a>
 </div>
 
+<div class="a11y-heading-list" id="a11yHeadingList" role="dialog" aria-label="Page structure">
+  <h3>Page Headings</h3>
+  <ol id="a11yHeadingItems"></ol>
+</div>
+
+<div class="a11y-guide-bar" id="a11yGuideBar"></div>
+<div class="a11y-mask-top" id="a11yMaskTop"></div>
+<div class="a11y-mask-bottom" id="a11yMaskBottom"></div>
+
 <script>
 (function() {
-  const MODES = ['big-text', 'contrast', 'underline', 'reduce-motion'];
+  const MODES = [
+    'reading-guide', 'reading-mask', 'hide-images', 'reduce-motion', 'mute-media',
+    'cursor-light', 'cursor-dark',
+    'contrast', 'invert', 'grayscale', 'underline',
+    'big-text', 'small-text', 'letter-spacing', 'line-height', 'readable-font'
+  ];
+  const EXCLUSIVE_PAIRS = [['big-text', 'small-text'], ['cursor-light', 'cursor-dark'], ['invert', 'grayscale']];
+
   const toggle = document.getElementById('a11yToggle');
   const panel = document.getElementById('a11yPanel');
   const resetBtn = document.getElementById('a11yReset');
   const root = document.documentElement;
+  const guideBar = document.getElementById('a11yGuideBar');
+  const maskTop = document.getElementById('a11yMaskTop');
+  const maskBottom = document.getElementById('a11yMaskBottom');
+  const headingBtn = document.getElementById('a11yHeadingNavBtn');
+  const headingList = document.getElementById('a11yHeadingList');
+  const headingItems = document.getElementById('a11yHeadingItems');
+  const ttsBtn = document.getElementById('a11yTtsBtn');
+
+  function guideMove(e) {
+    guideBar.style.top = e.clientY + 'px';
+  }
+
+  function maskMove(e) {
+    const band = 120;
+    maskTop.style.height = Math.max(0, e.clientY - band / 2) + 'px';
+    maskBottom.style.height = Math.max(0, window.innerHeight - e.clientY - band / 2) + 'px';
+  }
+
+  function setMode(mode, on) {
+    EXCLUSIVE_PAIRS.forEach(pair => {
+      if (pair.includes(mode) && on) {
+        const other = pair.find(m => m !== mode);
+        if (other) setMode(other, false);
+      }
+    });
+
+    root.classList.toggle('a11y-' + mode, on);
+    const btn = document.querySelector('[data-a11y="' + mode + '"]');
+    if (btn) btn.classList.toggle('active', on);
+    try { localStorage.setItem('a11y-' + mode, on ? '1' : '0'); } catch (e) {}
+
+    if (mode === 'reading-guide') {
+      if (on) { document.addEventListener('mousemove', guideMove); }
+      else { document.removeEventListener('mousemove', guideMove); }
+    }
+    if (mode === 'reading-mask') {
+      if (on) { document.addEventListener('mousemove', maskMove); }
+      else { document.removeEventListener('mousemove', maskMove); maskTop.style.height = ''; maskBottom.style.height = ''; }
+    }
+    if (mode === 'mute-media') {
+      document.querySelectorAll('video, audio').forEach(el => {
+        el.muted = on;
+        if (on) el.pause();
+      });
+    }
+  }
 
   function applyFromStorage() {
     MODES.forEach(mode => {
       const on = localStorage.getItem('a11y-' + mode) === '1';
-      root.classList.toggle('a11y-' + mode, on);
-      const btn = document.querySelector('[data-a11y="' + mode + '"]');
-      if (btn) btn.classList.toggle('active', on);
+      if (on) setMode(mode, true);
     });
   }
 
   toggle.addEventListener('click', function() {
     const open = panel.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    headingList.classList.remove('open');
   });
 
   document.querySelectorAll('[data-a11y]').forEach(btn => {
     btn.addEventListener('click', function() {
       const mode = btn.dataset.a11y;
-      const on = !root.classList.contains('a11y-' + mode);
-      root.classList.toggle('a11y-' + mode, on);
-      btn.classList.toggle('active', on);
-      try { localStorage.setItem('a11y-' + mode, on ? '1' : '0'); } catch (e) {}
+      setMode(mode, !root.classList.contains('a11y-' + mode));
     });
   });
 
   resetBtn.addEventListener('click', function() {
-    MODES.forEach(mode => {
-      root.classList.remove('a11y-' + mode);
-      try { localStorage.removeItem('a11y-' + mode); } catch (e) {}
-    });
-    document.querySelectorAll('[data-a11y]').forEach(btn => btn.classList.remove('active'));
+    MODES.forEach(mode => setMode(mode, false));
   });
 
   document.addEventListener('click', function(e) {
@@ -2120,6 +2307,53 @@ footer a:hover { color: var(--pink); }
       panel.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  // Page structure / heading navigation
+  headingBtn.addEventListener('click', function() {
+    const open = headingList.classList.toggle('open');
+    if (open) {
+      const main = document.querySelectorAll('section h1, section h2, section h3');
+      headingItems.innerHTML = '';
+      main.forEach((h, i) => {
+        if (!h.id) h.id = 'a11y-heading-' + i;
+        h.setAttribute('tabindex', '-1');
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.textContent = (h.tagName === 'H1' ? '● ' : h.tagName === 'H2' ? '○ ' : '– ') + h.textContent.trim();
+        btn.addEventListener('click', function() {
+          h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          h.focus();
+          headingList.classList.remove('open');
+        });
+        li.appendChild(btn);
+        headingItems.appendChild(li);
+      });
+    }
+  });
+
+  // Text-to-speech
+  let speaking = false;
+  ttsBtn.addEventListener('click', function() {
+    if (!('speechSynthesis' in window)) {
+      alert('Your browser does not support text-to-speech');
+      return;
+    }
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      ttsBtn.classList.remove('active');
+      return;
+    }
+    const clone = document.body.cloneNode(true);
+    clone.querySelectorAll('nav, footer, script, .a11y-panel, .a11y-heading-list, .a11y-toggle, .whatsapp-float, .skip-link').forEach(el => el.remove());
+    const text = clone.textContent.replace(/\s+/g, ' ').trim();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.onend = function() { speaking = false; ttsBtn.classList.remove('active'); };
+    window.speechSynthesis.speak(utterance);
+    speaking = true;
+    ttsBtn.classList.add('active');
   });
 
   try { applyFromStorage(); } catch (e) {}

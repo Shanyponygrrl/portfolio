@@ -1248,7 +1248,9 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
   position: fixed;
   bottom: 86px;
   left: 24px;
-  width: 260px;
+  width: 310px;
+  max-height: 78vh;
+  overflow-y: auto;
   background: var(--white);
   border: var(--border);
   border-radius: var(--radius-card);
@@ -1265,38 +1267,51 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
   font-family: var(--font-head);
   font-size: 1.05rem;
   color: var(--ink);
-  margin-bottom: 14px;
-}
-
-.a11y-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   margin-bottom: 10px;
 }
 
-.a11y-row span { font-size: 0.9rem; color: var(--ink); }
+.a11y-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--body-text);
+  margin: 14px 0 8px;
+}
 
-.a11y-btn {
+.a11y-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.a11y-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   background: var(--bg-alt);
   border: 2px solid var(--ink);
-  border-radius: 10px;
-  padding: 6px 12px;
-  font-size: 0.9rem;
+  border-radius: 12px;
+  padding: 10px 6px;
+  font-size: 0.72rem;
   font-weight: 600;
-  cursor: pointer;
   color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
   transition: background 0.15s;
 }
 
-.a11y-btn:hover { background: var(--pink); }
+.a11y-tile .a11y-icon { font-size: 1.25rem; }
 
-.a11y-btn.active { background: var(--coral); color: white; border-color: var(--coral); }
+.a11y-tile:hover { background: var(--pink); }
+
+.a11y-tile.active { background: var(--coral); color: white; border-color: var(--coral); }
 
 .a11y-reset {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 14px;
   background: var(--ink);
   color: white;
   border: none;
@@ -1316,6 +1331,83 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
   text-decoration: underline;
 }
 
+.a11y-heading-list {
+  position: fixed;
+  bottom: 86px;
+  left: 24px;
+  width: 310px;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  z-index: 1000;
+  display: none;
+  text-align: right;
+}
+
+.a11y-heading-list.open { display: block; }
+
+.a11y-heading-list h3 {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.a11y-heading-list ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a11y-heading-list button {
+  width: 100%;
+  text-align: right;
+  background: var(--bg-alt);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.a11y-heading-list button:hover { background: var(--pink); }
+
+.a11y-guide-bar {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #ffe600;
+  box-shadow: 0 0 6px rgba(0,0,0,0.5);
+  z-index: 1500;
+  display: none;
+  pointer-events: none;
+}
+
+html.a11y-reading-guide .a11y-guide-bar { display: block; }
+
+.a11y-mask-top, .a11y-mask-bottom {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.78);
+  z-index: 1400;
+  display: none;
+  pointer-events: none;
+}
+
+.a11y-mask-top { top: 0; }
+.a11y-mask-bottom { bottom: 0; }
+
+html.a11y-reading-mask .a11y-mask-top,
+html.a11y-reading-mask .a11y-mask-bottom { display: block; }
+
 /* Accessibility modes applied to <html> */
 html.a11y-contrast, html.a11y-contrast body {
   background: #000 !important;
@@ -1332,6 +1424,32 @@ html.a11y-contrast a { color: #ffe600 !important; }
 html.a11y-underline a { text-decoration: underline !important; }
 
 html.a11y-big-text { font-size: 118%; }
+html.a11y-small-text { font-size: 88%; }
+
+html.a11y-letter-spacing * { letter-spacing: 0.06em !important; }
+
+html.a11y-line-height p,
+html.a11y-line-height li,
+html.a11y-line-height div { line-height: 1.9 !important; }
+
+html.a11y-readable-font, html.a11y-readable-font * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html.a11y-hide-images img { visibility: hidden !important; }
+
+html.a11y-invert { filter: invert(1) hue-rotate(180deg); }
+html.a11y-invert img, html.a11y-invert video { filter: invert(1) hue-rotate(180deg); }
+
+html.a11y-grayscale { filter: grayscale(1); }
+
+html.a11y-cursor-light, html.a11y-cursor-light * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path d="M3 2l18 8-7.5 2.5L11 20z" fill="white" stroke="black" stroke-width="1.5"/></svg>') 2 2, auto !important;
+}
+
+html.a11y-cursor-dark, html.a11y-cursor-dark * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path d="M3 2l18 8-7.5 2.5L11 20z" fill="black" stroke="white" stroke-width="1.5"/></svg>') 2 2, auto !important;
+}
 
 html.a11y-reduce-motion *,
 html.a11y-reduce-motion *::before,
@@ -1366,7 +1484,7 @@ html.a11y-reduce-motion *::after {
 
 @media (max-width: 720px) {
   .accessibility-statement { padding: 48px 24px; }
-  .a11y-panel { width: calc(100vw - 48px); left: 24px; }
+  .a11y-panel, .a11y-heading-list { width: calc(100vw - 48px); left: 24px; }
 }
 
 /* =====================================================
@@ -2013,7 +2131,7 @@ footer a:hover { color: var(--pink); }
 <section class="accessibility-statement" id="accessibility">
   <h2>הצהרת נגישות</h2>
   <p>אתר זה שואף לעמוד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ומבוסס על קווים מנחים לנגישות תוכן באינטרנט (WCAG) 2.0 ברמה AA, בהתאם לתקן הישראלי ת"י 5568.</p>
-  <p>באתר הוטמע סרגל נגישות (האייקון בפינה השמאלית התחתונה) המאפשר הגדלת טקסט, הגברת ניגודיות, הדגשת קישורים וביטול אנימציות. בנוסף, האתר כולל קישור דילוג לתוכן הראשי עבור משתמשי מקלדת וקוראי מסך, וכל התמונות באתר מתויגות בטקסט חלופי.</p>
+  <p>באתר הוטמע סרגל נגישות (האייקון בפינה השמאלית התחתונה) הכולל: מדריך קריאה ומסכת קריאה, הסתרת תמונות, ביטול אנימציות, השתקת מדיה, מיפוי מבנה העמוד לפי כותרות, הקראת תוכן העמוד בקול, סמן עכבר מוגדל, ניגודיות גבוהה/הפוכה, גווני אפור, הדגשת קישורים, הגדלה/הקטנה של טקסט, הגדלת ריווח אותיות ושורות, ופונט קריא. כלי הנגישות פותחו עצמאית עבור האתר, ללא תלות בשירות חיצוני. בנוסף, האתר כולל קישור דילוג לתוכן הראשי עבור משתמשי מקלדת וקוראי מסך, חיווי מיקוד (focus) ברור בניווט מקלדת, וכל התמונות באתר מתויגות בטקסט חלופי.</p>
   <p><strong>תוכן מולטימדיה:</strong> חלק מהפודקאסטים והסרטונים המוטמעים באתר עדיין אינם כוללים כתוביות או תמליל מלא. אנו פועלים בהדרגה להנגשת התוכן הקיים ולהוספת כתוביות לתכנים חדשים.</p>
   <p><strong>רכזת נגישות:</strong> שני לוי - <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a> | 050-666-6507</p>
   <p>אם נתקלתם בבעיית נגישות באתר, נשמח לדעת ולתקן. אם הפנייה אלינו לא נענתה או לא נפתרה לשביעות רצונכם, ניתן לפנות לנציבות שוויון זכויות לאנשים עם מוגבלות במשרד המשפטים: טלפון <a href="tel:*6763">*6763</a> (מחו"ל: 972-8-6831675), דוא"ל <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, או דרך <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">טופס פנייה מקוון</a>.</p>
@@ -2183,65 +2301,134 @@ footer a:hover { color: var(--pink); }
 </button>
 
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות">
-  <h3>נגישות</h3>
-  <div class="a11y-row">
-    <span>גודל טקסט</span>
-    <button class="a11y-btn" data-a11y="big-text">הגדל</button>
+  <h3>כלי נגישות</h3>
+
+  <div class="a11y-section-title">ניווט</div>
+  <div class="a11y-grid">
+    <button class="a11y-tile" data-a11y="reading-guide"><span class="a11y-icon">📏</span>מדריך קריאה</button>
+    <button class="a11y-tile" data-a11y="reading-mask"><span class="a11y-icon">🔲</span>מסכת קריאה</button>
+    <button class="a11y-tile" data-a11y="hide-images"><span class="a11y-icon">🖼️</span>הסתרת תמונות</button>
+    <button class="a11y-tile" data-a11y="reduce-motion"><span class="a11y-icon">⏸️</span>ביטול אנימציות</button>
+    <button class="a11y-tile" data-a11y="mute-media"><span class="a11y-icon">🔇</span>השתקת מדיה</button>
+    <button class="a11y-tile" id="a11yHeadingNavBtn"><span class="a11y-icon">🗂️</span>מבנה העמוד</button>
+    <button class="a11y-tile" id="a11yTtsBtn"><span class="a11y-icon">🔈</span>הקראת העמוד</button>
+    <button class="a11y-tile" data-a11y="cursor-light"><span class="a11y-icon">⚪</span>סמן גדול בהיר</button>
+    <button class="a11y-tile" data-a11y="cursor-dark"><span class="a11y-icon">⚫</span>סמן גדול כהה</button>
   </div>
-  <div class="a11y-row">
-    <span>ניגודיות גבוהה</span>
-    <button class="a11y-btn" data-a11y="contrast">הפעל</button>
+
+  <div class="a11y-section-title">צבעים</div>
+  <div class="a11y-grid">
+    <button class="a11y-tile" data-a11y="contrast"><span class="a11y-icon">◐</span>ניגודיות גבוהה</button>
+    <button class="a11y-tile" data-a11y="invert"><span class="a11y-icon">🔄</span>ניגודיות הפוכה</button>
+    <button class="a11y-tile" data-a11y="grayscale"><span class="a11y-icon">⬛</span>גווני אפור</button>
+    <button class="a11y-tile" data-a11y="underline"><span class="a11y-icon">🔗</span>הדגשת קישורים</button>
   </div>
-  <div class="a11y-row">
-    <span>הדגשת קישורים</span>
-    <button class="a11y-btn" data-a11y="underline">הפעל</button>
+
+  <div class="a11y-section-title">טקסט</div>
+  <div class="a11y-grid">
+    <button class="a11y-tile" data-a11y="big-text"><span class="a11y-icon">A+</span>הגדלת טקסט</button>
+    <button class="a11y-tile" data-a11y="small-text"><span class="a11y-icon">A-</span>הקטנת טקסט</button>
+    <button class="a11y-tile" data-a11y="letter-spacing"><span class="a11y-icon">↔️</span>ריווח אותיות</button>
+    <button class="a11y-tile" data-a11y="line-height"><span class="a11y-icon">☰</span>ריווח שורות</button>
+    <button class="a11y-tile" data-a11y="readable-font"><span class="a11y-icon">🔤</span>פונט קריא</button>
   </div>
-  <div class="a11y-row">
-    <span>ביטול אנימציות</span>
-    <button class="a11y-btn" data-a11y="reduce-motion">הפעל</button>
-  </div>
+
   <button class="a11y-reset" id="a11yReset">איפוס הגדרות</button>
   <a class="a11y-statement-link" href="#accessibility" id="a11yStatementLink">הצהרת נגישות</a>
 </div>
 
+<div class="a11y-heading-list" id="a11yHeadingList" role="dialog" aria-label="מבנה העמוד">
+  <h3>כותרות העמוד</h3>
+  <ol id="a11yHeadingItems"></ol>
+</div>
+
+<div class="a11y-guide-bar" id="a11yGuideBar"></div>
+<div class="a11y-mask-top" id="a11yMaskTop"></div>
+<div class="a11y-mask-bottom" id="a11yMaskBottom"></div>
+
 <script>
 (function() {
-  const MODES = ['big-text', 'contrast', 'underline', 'reduce-motion'];
+  const MODES = [
+    'reading-guide', 'reading-mask', 'hide-images', 'reduce-motion', 'mute-media',
+    'cursor-light', 'cursor-dark',
+    'contrast', 'invert', 'grayscale', 'underline',
+    'big-text', 'small-text', 'letter-spacing', 'line-height', 'readable-font'
+  ];
+  const EXCLUSIVE_PAIRS = [['big-text', 'small-text'], ['cursor-light', 'cursor-dark'], ['invert', 'grayscale']];
+
   const toggle = document.getElementById('a11yToggle');
   const panel = document.getElementById('a11yPanel');
   const resetBtn = document.getElementById('a11yReset');
   const root = document.documentElement;
+  const guideBar = document.getElementById('a11yGuideBar');
+  const maskTop = document.getElementById('a11yMaskTop');
+  const maskBottom = document.getElementById('a11yMaskBottom');
+  const headingBtn = document.getElementById('a11yHeadingNavBtn');
+  const headingList = document.getElementById('a11yHeadingList');
+  const headingItems = document.getElementById('a11yHeadingItems');
+  const ttsBtn = document.getElementById('a11yTtsBtn');
+
+  function guideMove(e) {
+    guideBar.style.top = e.clientY + 'px';
+  }
+
+  function maskMove(e) {
+    const band = 120;
+    maskTop.style.height = Math.max(0, e.clientY - band / 2) + 'px';
+    maskBottom.style.height = Math.max(0, window.innerHeight - e.clientY - band / 2) + 'px';
+  }
+
+  function setMode(mode, on) {
+    EXCLUSIVE_PAIRS.forEach(pair => {
+      if (pair.includes(mode) && on) {
+        const other = pair.find(m => m !== mode);
+        if (other) setMode(other, false);
+      }
+    });
+
+    root.classList.toggle('a11y-' + mode, on);
+    const btn = document.querySelector('[data-a11y="' + mode + '"]');
+    if (btn) btn.classList.toggle('active', on);
+    try { localStorage.setItem('a11y-' + mode, on ? '1' : '0'); } catch (e) {}
+
+    if (mode === 'reading-guide') {
+      if (on) { document.addEventListener('mousemove', guideMove); }
+      else { document.removeEventListener('mousemove', guideMove); }
+    }
+    if (mode === 'reading-mask') {
+      if (on) { document.addEventListener('mousemove', maskMove); }
+      else { document.removeEventListener('mousemove', maskMove); maskTop.style.height = ''; maskBottom.style.height = ''; }
+    }
+    if (mode === 'mute-media') {
+      document.querySelectorAll('video, audio').forEach(el => {
+        el.muted = on;
+        if (on) el.pause();
+      });
+    }
+  }
 
   function applyFromStorage() {
     MODES.forEach(mode => {
       const on = localStorage.getItem('a11y-' + mode) === '1';
-      root.classList.toggle('a11y-' + mode, on);
-      const btn = document.querySelector('[data-a11y="' + mode + '"]');
-      if (btn) btn.classList.toggle('active', on);
+      if (on) setMode(mode, true);
     });
   }
 
   toggle.addEventListener('click', function() {
     const open = panel.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    headingList.classList.remove('open');
   });
 
   document.querySelectorAll('[data-a11y]').forEach(btn => {
     btn.addEventListener('click', function() {
       const mode = btn.dataset.a11y;
-      const on = !root.classList.contains('a11y-' + mode);
-      root.classList.toggle('a11y-' + mode, on);
-      btn.classList.toggle('active', on);
-      try { localStorage.setItem('a11y-' + mode, on ? '1' : '0'); } catch (e) {}
+      setMode(mode, !root.classList.contains('a11y-' + mode));
     });
   });
 
   resetBtn.addEventListener('click', function() {
-    MODES.forEach(mode => {
-      root.classList.remove('a11y-' + mode);
-      try { localStorage.removeItem('a11y-' + mode); } catch (e) {}
-    });
-    document.querySelectorAll('[data-a11y]').forEach(btn => btn.classList.remove('active'));
+    MODES.forEach(mode => setMode(mode, false));
   });
 
   document.addEventListener('click', function(e) {
@@ -2249,6 +2436,53 @@ footer a:hover { color: var(--pink); }
       panel.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  // Page structure / heading navigation
+  headingBtn.addEventListener('click', function() {
+    const open = headingList.classList.toggle('open');
+    if (open) {
+      const main = document.querySelectorAll('section h1, section h2, section h3');
+      headingItems.innerHTML = '';
+      main.forEach((h, i) => {
+        if (!h.id) h.id = 'a11y-heading-' + i;
+        h.setAttribute('tabindex', '-1');
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.textContent = (h.tagName === 'H1' ? '● ' : h.tagName === 'H2' ? '○ ' : '– ') + h.textContent.trim();
+        btn.addEventListener('click', function() {
+          h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          h.focus();
+          headingList.classList.remove('open');
+        });
+        li.appendChild(btn);
+        headingItems.appendChild(li);
+      });
+    }
+  });
+
+  // Text-to-speech
+  let speaking = false;
+  ttsBtn.addEventListener('click', function() {
+    if (!('speechSynthesis' in window)) {
+      alert('הדפדפן שלכם לא תומך בהקראת טקסט');
+      return;
+    }
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      ttsBtn.classList.remove('active');
+      return;
+    }
+    const clone = document.body.cloneNode(true);
+    clone.querySelectorAll('nav, footer, script, .a11y-panel, .a11y-heading-list, .a11y-toggle, .whatsapp-float, .skip-link').forEach(el => el.remove());
+    const text = clone.textContent.replace(/\s+/g, ' ').trim();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'he-IL';
+    utterance.onend = function() { speaking = false; ttsBtn.classList.remove('active'); };
+    window.speechSynthesis.speak(utterance);
+    speaking = true;
+    ttsBtn.classList.add('active');
   });
 
   try { applyFromStorage(); } catch (e) {}
