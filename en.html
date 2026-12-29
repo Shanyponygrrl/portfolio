@@ -2077,7 +2077,7 @@ footer a:hover { color: var(--pink); }
     <input type="hidden" name="access_key" value="e492745e-6160-4e66-83d6-8e54d12458bd">
     <input type="hidden" name="subject" value="New inquiry from website - Pony Studio">
     <button type="submit" class="form-submit">Send Message</button>
-    <p class="form-status" id="formStatus"></p>
+    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
   </form>
 </section>
 
@@ -2086,7 +2086,7 @@ footer a:hover { color: var(--pink); }
   <h2>Accessibility Statement</h2>
   <p>This site strives to comply with the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, and is built according to the Web Content Accessibility Guidelines (WCAG) 2.0, Level AA, in line with Israeli Standard 5568.</p>
   <p>An accessibility toolbar (the icon at the bottom-left corner) is built into this site, including: a reading guide and reading mask, hide images, stop animations, mute media, a page-structure/heading map, text-to-speech reading of the page content, a large cursor, high-contrast/inverted/grayscale color modes, link highlighting, text size increase/decrease, increased letter and line spacing, and a plain readable font. These tools were built independently for this site, with no dependency on a third-party service. The site also includes a skip-to-content link for keyboard and screen-reader users, visible keyboard focus indicators, and descriptive alt text on all images.</p>
-  <p><strong>Multimedia content:</strong> some embedded podcasts and videos on this site do not yet include captions or a full transcript. We are working to progressively make existing content accessible and to caption new content going forward.</p>
+  <p><strong>Multimedia content:</strong> the podcasts and videos shown on this site are not embedded on the page - they are external links to platforms such as YouTube, Spotify, and Apple Podcasts, which open in a new tab. Captioning and transcription of that content is the responsibility of those platforms.</p>
   <p><strong>Accessibility coordinator:</strong> Shany Levy - <a href="mailto:shanylevy13@gmail.com">shanylevy13@gmail.com</a> | +972-50-666-6507</p>
   <p>If you encounter an accessibility issue on this site, please let us know. If your request was not answered or not resolved to your satisfaction, you may contact the Israeli Commission for Equal Rights of Persons with Disabilities (Ministry of Justice): phone <a href="tel:*6763">*6763</a> (from abroad: 972-8-6831675), email <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, or via their <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">online complaint form</a>.</p>
   <p style="font-size:0.85rem; color:var(--body-text);">This statement was last updated on December 29, 2026.</p>
@@ -2264,7 +2264,10 @@ footer a:hover { color: var(--pink); }
 
     root.classList.toggle('a11y-' + mode, on);
     const btn = document.querySelector('[data-a11y="' + mode + '"]');
-    if (btn) btn.classList.toggle('active', on);
+    if (btn) {
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
     try { localStorage.setItem('a11y-' + mode, on ? '1' : '0'); } catch (e) {}
 
     if (mode === 'reading-guide') {
@@ -2284,6 +2287,7 @@ footer a:hover { color: var(--pink); }
   }
 
   function applyFromStorage() {
+    document.querySelectorAll('[data-a11y]').forEach(btn => btn.setAttribute('aria-pressed', 'false'));
     MODES.forEach(mode => {
       const on = localStorage.getItem('a11y-' + mode) === '1';
       if (on) setMode(mode, true);
