@@ -104,15 +104,28 @@ don't trust secondhand sources for this):
 
 ## Known open gaps (honest, not fixed)
 
-1. **No captions/transcripts** on embedded podcasts/videos. Disclosed in
-   the statement. Real fix requires actual transcription work, not a code
-   change.
-2. **No ongoing monitoring process.** This was a point-in-time pass. New
-   sections/images/components added later need to go through the checklist
-   above — there's no automated CI check running axe-core on every push.
-3. **No real screen-reader testing session** (NVDA/VoiceOver) was performed,
-   only DOM/ARIA-tree inspection and automated axe-core scanning. These
-   catch most issues but not all screen-reader-specific UX problems.
+1. ~~No captions/transcripts on embedded podcasts/videos~~ — **not actually
+   applicable**: the podcast/video content on this site is all external
+   links (youtu.be, Spotify, Apple Podcasts), never embedded `<iframe>`s.
+   Captioning responsibility sits with those platforms, not this site. If
+   an actual embed is ever added later, re-open this as a real gap.
+2. **No ongoing monitoring process.** Partially mitigated: `ACCESSIBILITY.md`
+   (this file) + a saved memory instruct any future Claude session working
+   on this repo to run the checklist before shipping. That only covers
+   AI-assisted changes, though — it's not CI-enforced, and a manual edit
+   outside that workflow wouldn't be caught. No automated check blocks a
+   bad push.
+3. **No real screen-reader testing session** (NVDA/VoiceOver) was performed
+   — only DOM/ARIA-tree inspection and automated axe-core scanning. These
+   catch structural issues (missing labels, bad roles, missing landmarks)
+   but not live-announcement gaps. One such gap was already found this way
+   and fixed: the contact form's status message had no `aria-live`, so a
+   screen reader gave zero feedback on submit success/failure — axe-core
+   doesn't flag that (it's not a structural violation), only an actual
+   assistive-tech session or manual ARIA review catches it. The toolbar's
+   toggle buttons also lacked `aria-pressed` for the same reason — fixed.
+   A real NVDA/VoiceOver walkthrough of the whole site would likely surface
+   more of this category.
 4. **Mobile nav has no hamburger menu** — `.nav-links` is `display: none`
    below 900px with no replacement, so nav links are unreachable (not just
    hidden-but-focusable) on mobile. Content is still reachable by scrolling,
