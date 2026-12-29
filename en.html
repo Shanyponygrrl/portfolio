@@ -864,7 +864,7 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
 .platform-btn.all     .platform-icon  { background: var(--coral); }
 
 .platform-btn-text { display: flex; flex-direction: column; line-height: 1.2; flex: 1; }
-.platform-btn-text span { font-size: 0.75rem; opacity: 0.5; font-weight: 400; margin-top: 2px; }
+.platform-btn-text span { font-size: 0.75rem; opacity: 0.65; font-weight: 400; margin-top: 2px; }
 
 .platform-arrow { margin-left: auto; opacity: 0.4; font-size: 1.1rem; transition: opacity 0.2s, transform 0.2s; }
 .platform-btn:hover .platform-arrow { opacity: 0.9; transform: translateX(3px); }
@@ -1504,7 +1504,7 @@ footer {
 }
 
 footer span { color: var(--pink); }
-footer a { color: rgba(255,255,255,0.45); text-decoration: underline; }
+footer a { color: rgba(255,255,255,0.55); text-decoration: underline; }
 footer a:hover { color: var(--pink); }
 
 /* =====================================================
@@ -1557,6 +1557,7 @@ footer a:hover { color: var(--pink); }
 <a class="skip-link" href="#home">Skip to main content</a>
 
 <!-- NAV -->
+<header>
 <nav>
   <div class="nav-logo">Shany Levy <span class="spin-star">✦</span> Pony</div>
   <div class="nav-right">
@@ -1571,8 +1572,10 @@ footer a:hover { color: var(--pink); }
     <a class="lang-switch" href="index.html">🇮🇱 עברית</a>
   </div>
 </nav>
+</header>
 
 <!-- HERO -->
+<main>
 <section class="hero" id="home" tabindex="-1">
   <div class="hero-content">
     <div class="hero-tag">Pony Studio ✦ Content &amp; Marketing</div>
@@ -2088,6 +2091,7 @@ footer a:hover { color: var(--pink); }
   <p>If you encounter an accessibility issue on this site, please let us know. If your request was not answered or not resolved to your satisfaction, you may contact the Israeli Commission for Equal Rights of Persons with Disabilities (Ministry of Justice): phone <a href="tel:*6763">*6763</a> (from abroad: 972-8-6831675), email <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, or via their <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">online complaint form</a>.</p>
   <p style="font-size:0.85rem; color:var(--body-text);">This statement was last updated on December 29, 2026.</p>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -2110,6 +2114,7 @@ footer a:hover { color: var(--pink); }
     for (let i = 0; i < pgTotal(); i++) {
       const d = document.createElement('button');
       d.className = 'pgallery-dot' + (i === pgCurrent ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to gallery page ' + (i + 1));
       d.onclick = () => pgGoTo(i);
       pgDotsEl.appendChild(d);
     }

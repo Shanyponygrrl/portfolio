@@ -862,7 +862,7 @@ section { padding: clamp(60px, 8vw, 90px) clamp(24px, 6vw, 80px); }
 .platform-btn.all     .platform-icon  { background: var(--coral); }
 
 .platform-btn-text { display: flex; flex-direction: column; line-height: 1.2; }
-.platform-btn-text span { font-size: 0.75rem; opacity: 0.5; font-weight: 400; margin-top: 2px; }
+.platform-btn-text span { font-size: 0.75rem; opacity: 0.65; font-weight: 400; margin-top: 2px; }
 
 .platform-arrow { margin-right: auto; opacity: 0.4; font-size: 1.1rem; transition: opacity 0.2s, transform 0.2s; }
 .platform-btn:hover .platform-arrow { opacity: 0.9; transform: translateX(-3px); }
@@ -1502,7 +1502,7 @@ footer {
 }
 
 footer span { color: var(--pink); }
-footer a { color: rgba(255,255,255,0.45); text-decoration: underline; }
+footer a { color: rgba(255,255,255,0.55); text-decoration: underline; }
 footer a:hover { color: var(--pink); }
 
 /* =====================================================
@@ -1602,6 +1602,7 @@ footer a:hover { color: var(--pink); }
 <a class="skip-link" href="#home">דלג לתוכן הראשי</a>
 
 <!-- NAV -->
+<header>
 <nav>
   <div class="nav-logo">שני לוי <span class="spin-star">✦</span> פוני</div>
   <ul class="nav-links">
@@ -1614,8 +1615,10 @@ footer a:hover { color: var(--pink); }
   </ul>
   <a class="lang-switch" href="en.html">🇬🇧 English</a>
 </nav>
+</header>
 
 <!-- HERO -->
+<main>
 <section class="hero" id="home" tabindex="-1">
   <div class="hero-image">
     <img src="images/hero.jpg" alt="שני לוי">
@@ -2137,6 +2140,7 @@ footer a:hover { color: var(--pink); }
   <p>אם נתקלתם בבעיית נגישות באתר, נשמח לדעת ולתקן. אם הפנייה אלינו לא נענתה או לא נפתרה לשביעות רצונכם, ניתן לפנות לנציבות שוויון זכויות לאנשים עם מוגבלות במשרד המשפטים: טלפון <a href="tel:*6763">*6763</a> (מחו"ל: 972-8-6831675), דוא"ל <a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a>, או דרך <a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il" target="_blank">טופס פנייה מקוון</a>.</p>
   <p style="font-size:0.85rem; color:var(--body-text);">הצהרה זו עודכנה לאחרונה בתאריך 29.12.2026.</p>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -2159,6 +2163,7 @@ footer a:hover { color: var(--pink); }
     for (let i = 0; i < pgTotal(); i++) {
       const d = document.createElement('button');
       d.className = 'pgallery-dot' + (i === pgCurrent ? ' active' : '');
+      d.setAttribute('aria-label', 'מעבר לעמוד גלריה ' + (i + 1));
       d.onclick = () => pgGoTo(i);
       pgDotsEl.appendChild(d);
     }
