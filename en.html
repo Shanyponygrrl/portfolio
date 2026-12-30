@@ -2342,27 +2342,87 @@ footer a:hover { color: var(--pink); }
   });
 
   // Text-to-speech
+  // Mobile WebKit/Chrome can silently fail or cut off on one long utterance,
+  // so the text is split into short chunks and spoken as a queue instead.
   let speaking = false;
+  let ttsQueue = [];
+  let ttsIndex = 0;
+
+  function ttsSplit(text, maxLen) {
+    const sentences = text.split(/(?<=[.!?])\s+/);
+    const rough = [];
+    let current = '';
+    sentences.forEach(s => {
+      if ((current + ' ' + s).trim().length > maxLen) {
+        if (current.trim()) rough.push(current.trim());
+        current = s;
+      } else {
+        current += ' ' + s;
+      }
+    });
+    if (current.trim()) rough.push(current.trim());
+
+    // Hard word-wrap fallback for runs with no sentence punctuation
+    // (e.g. nav/skill lists) that would otherwise stay in one oversized chunk.
+    const chunks = [];
+    rough.forEach(piece => {
+      if (piece.length <= maxLen) { chunks.push(piece); return; }
+      const words = piece.split(' ');
+      let line = '';
+      words.forEach(w => {
+        if ((line + ' ' + w).trim().length > maxLen) {
+          if (line.trim()) chunks.push(line.trim());
+          line = w;
+        } else {
+          line += ' ' + w;
+        }
+      });
+      if (line.trim()) chunks.push(line.trim());
+    });
+    return chunks;
+  }
+
+  function ttsStop() {
+    window.speechSynthesis.cancel();
+    speaking = false;
+    ttsIndex = ttsQueue.length;
+    ttsBtn.classList.remove('active');
+    ttsBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  function ttsSpeakNext() {
+    if (!speaking || ttsIndex >= ttsQueue.length) {
+      speaking = false;
+      ttsBtn.classList.remove('active');
+      ttsBtn.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(ttsQueue[ttsIndex]);
+    utterance.lang = 'en-US';
+    utterance.onend = function() { ttsIndex++; ttsSpeakNext(); };
+    utterance.onerror = function() { ttsIndex++; ttsSpeakNext(); };
+    window.speechSynthesis.speak(utterance);
+  }
+
   ttsBtn.addEventListener('click', function() {
     if (!('speechSynthesis' in window)) {
       alert('Your browser does not support text-to-speech');
       return;
     }
     if (speaking) {
-      window.speechSynthesis.cancel();
-      speaking = false;
-      ttsBtn.classList.remove('active');
+      ttsStop();
       return;
     }
     const clone = document.body.cloneNode(true);
     clone.querySelectorAll('nav, footer, script, .a11y-panel, .a11y-heading-list, .a11y-toggle, .whatsapp-float, .skip-link').forEach(el => el.remove());
     const text = clone.textContent.replace(/\s+/g, ' ').trim();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.onend = function() { speaking = false; ttsBtn.classList.remove('active'); };
-    window.speechSynthesis.speak(utterance);
+    ttsQueue = ttsSplit(text, 180);
+    ttsIndex = 0;
     speaking = true;
     ttsBtn.classList.add('active');
+    ttsBtn.setAttribute('aria-pressed', 'true');
+    window.speechSynthesis.cancel();
+    setTimeout(ttsSpeakNext, 50);
   });
 
   try { applyFromStorage(); } catch (e) {}
